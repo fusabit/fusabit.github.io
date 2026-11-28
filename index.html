@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fusabit — Open-source tools for your disks and data</title>
+<meta name="description" content="Fusabit makes free, open-source tools for your disks and data. First up: Fusabit Disks, a visual partition editor for macOS, Windows and Linux.">
+<meta name="theme-color" content="#0B0D11">
+<meta property="og:title" content="Fusabit">
+<meta property="og:description" content="Open-source tools for your disks and data.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fusabit.com">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111318'/%3E%3Cg transform='translate%286 6%29 scale%280.8125%29'%3E%3Cg transform='rotate%28-90 32 32%29' fill='none' stroke-width='10'%3E%3Ccircle cx='32' cy='32' r='22' stroke='%23F4F5F7' stroke-dasharray='62 76.23' stroke-dashoffset='0'/%3E%3Ccircle cx='32' cy='32' r='22' stroke='%238A91A0' stroke-dasharray='40 98.23' stroke-dashoffset='-64.7'/%3E%3Ccircle cx='32' cy='32' r='22' stroke='%232B5CFF' stroke-dasharray='28 110.23' stroke-dashoffset='-107.4'/%3E%3C/g%3E%3Cg transform='translate%2833.4 32%29 scale%280.46%29 translate%28-32 -32%29'%3E%3Crect x='14' y='10' width='12' height='44' rx='3' fill='%23F4F5F7'/%3E%3Crect x='14' y='10' width='36' height='12' rx='3' fill='%23F4F5F7'/%3E%3Crect x='30' y='30' width='12' height='12' rx='3' fill='%232B5CFF'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0B0D11;
+    --surface: #14171D;
+    --surface-2: #1B1F27;
+    --line: #262B35;
+    --text: #F4F5F7;
+    --muted: #A9AFBC;
+    --accent: #2B5CFF;
+    --accent-text: #8FA9FF;
+    --radius: 16px;
+    --max: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  a { color: var(--accent-text); }
+  a:hover { color: var(--text); }
+  :focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 clamp(16px, 5vw, 40px); }
+
+  header { border-bottom: 1px solid var(--line); }
+  .nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-top: 18px; padding-bottom: 18px; }
+  .brand { display: inline-flex; align-items: center; }
+  .logo-svg { display: block; height: clamp(28px, 5vw, 36px); width: auto; }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 4px 20px; list-style: none; margin: 0; padding: 0; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-weight: 500; display: inline-block; padding: 10px 2px; }
+  .nav-links a:hover { color: var(--text); }
+
+  .hero { padding-top: clamp(56px, 11vw, 120px); padding-bottom: clamp(48px, 8vw, 88px); }
+  .eyebrow { display: inline-block; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 16px; }
+  h1 { font-size: clamp(2.1rem, 6.5vw, 4rem); line-height: 1.08; letter-spacing: -0.025em; margin: 0 0 20px; max-width: 16ch; }
+  .lead { font-size: clamp(1.05rem, 2.4vw, 1.25rem); color: var(--muted); max-width: 56ch; margin: 0 0 32px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 12px 22px; border-radius: 12px; font-weight: 600; text-decoration: none; }
+  .btn-primary { background: var(--accent); color: #FFFFFF; }
+  .btn-primary:hover { background: #4870FF; color: #FFFFFF; }
+  .btn-ghost { border: 1px solid var(--line); color: var(--text); }
+  .btn-ghost:hover { background: var(--surface-2); color: var(--text); }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+
+  section { padding: clamp(40px, 7vw, 72px) 0; }
+  h2 { font-size: clamp(1.5rem, 3.6vw, 2.1rem); letter-spacing: -0.02em; line-height: 1.2; margin: 0 0 24px; }
+
+  .app { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: clamp(20px, 4vw, 40px); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(20px, 4vw, 40px); }
+  .app h3 { font-size: clamp(1.35rem, 3vw, 1.75rem); margin: 0 0 8px; letter-spacing: -0.01em; }
+  .badge { display: inline-block; font-size: 0.8rem; font-weight: 600; color: #FFD58A; background: rgba(255, 196, 77, 0.12); border: 1px solid rgba(255, 196, 77, 0.35); padding: 4px 10px; border-radius: 999px; margin-bottom: 14px; }
+  .app p { color: var(--muted); margin: 0 0 20px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0 0 24px; }
+  .chips li { font-size: 0.9rem; padding: 6px 12px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); color: var(--text); }
+  .features { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; align-content: start; }
+  .features li { display: flex; gap: 12px; align-items: flex-start; color: var(--text); }
+  .features svg { width: 22px; height: 22px; flex: none; margin-top: 2px; color: var(--accent-text); }
+
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .card h3 { font-size: 1.15rem; margin: 12px 0 6px; }
+  .card p { color: var(--muted); margin: 0; }
+  .card svg { width: 28px; height: 28px; color: var(--accent-text); }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0 40px; color: var(--muted); font-size: 0.9rem; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
+  .foot p { margin: 0; }
+  .foot a { color: var(--muted); }
+  .foot a:hover { color: var(--text); }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="Fusabit home"><svg role="img" aria-label="Fusabit" class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="58 58 830 204"><g transform="translate(60 60) scale(3.125)"><g transform="rotate(-90 32 32)" fill="none" stroke-width="10"><circle cx="32" cy="32" r="22" stroke="#F4F5F7" stroke-dasharray="62 76.23" stroke-dashoffset="0"/><circle cx="32" cy="32" r="22" stroke="#8A91A0" stroke-dasharray="40 98.23" stroke-dashoffset="-64.7"/><circle cx="32" cy="32" r="22" stroke="#2B5CFF" stroke-dasharray="28 110.23" stroke-dashoffset="-107.4"/></g><g transform="translate(33.4 32) scale(0.46) translate(-32 -32)"><rect x="14" y="10" width="12" height="44" rx="3" fill="#F4F5F7"/><rect x="14" y="10" width="36" height="12" rx="3" fill="#F4F5F7"/><rect x="30" y="30" width="12" height="12" rx="3" fill="#2B5CFF"/></g></g><path d="M25.840000000000003 0.0V-66.64H4.42V-84.32000000000001H25.840000000000003V-99.96000000000001Q25.840000000000003 -108.63000000000001 31.025000000000002 -113.81500000000001Q36.21 -119.00000000000001 44.540000000000006 -119.00000000000001H66.64V-101.32000000000001H52.02Q47.260000000000005 -101.32000000000001 47.260000000000005 -96.22000000000001V-84.32000000000001H69.36V-66.64H47.260000000000005V0.0ZM114.75 1.36Q104.89 1.36 97.495 -3.145Q90.1 -7.65 86.02 -15.64Q81.94 -23.630000000000003 81.94 -34.0V-84.32000000000001H103.36V-35.7Q103.36 -26.180000000000003 108.035 -21.42Q112.71000000000001 -16.66 121.38 -16.66Q131.24 -16.66 136.68 -23.205000000000002Q142.12 -29.750000000000004 142.12 -41.480000000000004V-84.32000000000001H163.54000000000002V0.0H142.46V-11.05H139.4Q137.36 -6.800000000000001 131.75 -2.72Q126.14 1.36 114.75 1.36ZM218.96000000000004 2.3800000000000003Q202.47000000000003 2.3800000000000003 191.93 -4.76Q181.39000000000001 -11.9 179.18 -25.16L198.90000000000003 -30.26Q200.09000000000003 -24.310000000000002 202.89500000000004 -20.910000000000004Q205.70000000000002 -17.51 209.865 -16.065Q214.03000000000003 -14.620000000000001 218.96000000000004 -14.620000000000001Q226.44000000000003 -14.620000000000001 230.01000000000005 -17.255000000000003Q233.58000000000004 -19.89 233.58000000000004 -23.8Q233.58000000000004 -27.71 230.18000000000004 -29.835Q226.78000000000003 -31.96 219.3 -33.32L214.54000000000002 -34.17Q205.70000000000002 -35.870000000000005 198.39000000000001 -38.845Q191.08 -41.82 186.66000000000003 -47.09Q182.24 -52.36000000000001 182.24 -60.690000000000005Q182.24 -73.27000000000001 191.42000000000002 -79.98500000000001Q200.60000000000002 -86.7 215.56000000000003 -86.7Q229.67000000000002 -86.7 239.02000000000004 -80.41Q248.37000000000003 -74.12 251.26000000000002 -63.92L231.37000000000003 -57.800000000000004Q230.01000000000002 -64.26 225.84500000000003 -66.98Q221.68 -69.7 215.56000000000003 -69.7Q209.44000000000003 -69.7 206.21000000000004 -67.575Q202.98000000000002 -65.45 202.98000000000002 -61.71000000000001Q202.98000000000002 -57.63 206.38000000000002 -55.675000000000004Q209.78000000000003 -53.720000000000006 215.56000000000003 -52.7L220.32000000000002 -51.85Q229.84000000000003 -50.150000000000006 237.57500000000005 -47.345000000000006Q245.31000000000003 -44.540000000000006 249.81500000000003 -39.355000000000004Q254.32000000000002 -34.17 254.32000000000002 -25.330000000000002Q254.32000000000002 -12.07 244.71500000000003 -4.845Q235.11 2.3800000000000003 218.96000000000004 2.3800000000000003ZM295.8 2.3800000000000003Q286.79 2.3800000000000003 279.65000000000003 -0.7649999999999999Q272.51000000000005 -3.91 268.345 -9.945Q264.18 -15.98 264.18 -24.650000000000002Q264.18 -33.32 268.345 -39.185Q272.51000000000005 -45.050000000000004 279.90500000000003 -48.025000000000006Q287.3 -51.00000000000001 296.82000000000005 -51.00000000000001H319.94000000000005V-55.760000000000005Q319.94000000000005 -61.71000000000001 316.20000000000005 -65.535Q312.46000000000004 -69.36 304.3 -69.36Q296.31000000000006 -69.36 292.40000000000003 -65.705Q288.49 -62.050000000000004 287.3 -56.27L267.58000000000004 -62.900000000000006Q269.62 -69.36 274.125 -74.715Q278.63000000000005 -80.07000000000001 286.19500000000005 -83.385Q293.76000000000005 -86.7 304.64000000000004 -86.7Q321.3 -86.7 330.99 -78.37Q340.68000000000006 -70.04 340.68000000000006 -54.230000000000004V-22.78Q340.68000000000006 -17.68 345.44000000000005 -17.68H352.24V0.0H337.96000000000004Q331.67 0.0 327.59000000000003 -3.06Q323.51000000000005 -6.12 323.51000000000005 -11.22V-11.39H320.28000000000003Q319.6 -9.350000000000001 317.22 -6.035000000000001Q314.84000000000003 -2.72 309.74 -0.16999999999999993Q304.64000000000004 2.3800000000000003 295.8 2.3800000000000003ZM299.54 -14.96Q308.55 -14.96 314.245 -19.975Q319.94000000000005 -24.990000000000002 319.94000000000005 -33.32V-35.02H298.35Q292.40000000000003 -35.02 289.0 -32.47Q285.6 -29.92 285.6 -25.330000000000002Q285.6 -20.740000000000002 289.17 -17.85Q292.74 -14.96 299.54 -14.96ZM415.14000000000004 2.3800000000000003Q403.75000000000006 2.3800000000000003 397.63000000000005 -1.53Q391.51000000000005 -5.44 388.62000000000006 -10.200000000000001H385.56000000000006V0.0H364.48V-119.00000000000001H385.90000000000003V-74.63000000000001H388.96000000000004Q390.83000000000004 -77.69000000000001 393.975 -80.41000000000001Q397.12000000000006 -83.13000000000001 402.30500000000006 -84.915Q407.49000000000007 -86.7 415.14000000000004 -86.7Q425.34000000000003 -86.7 434.01000000000005 -81.685Q442.68000000000006 -76.67 447.95000000000005 -66.98Q453.22 -57.290000000000006 453.22 -43.52V-40.800000000000004Q453.22 -27.03 447.95000000000005 -17.34Q442.68000000000006 -7.65 434.01000000000005 -2.635Q425.34000000000003 2.3800000000000003 415.14000000000004 2.3800000000000003ZM408.68000000000006 -16.32Q418.5400000000001 -16.32 425.1700000000001 -22.695Q431.80000000000007 -29.070000000000004 431.80000000000007 -41.31V-43.010000000000005Q431.80000000000007 -55.25000000000001 425.25500000000005 -61.625Q418.71000000000004 -68.0 408.68000000000006 -68.0Q398.82000000000005 -68.0 392.19000000000005 -61.625Q385.56000000000006 -55.25000000000001 385.56000000000006 -43.010000000000005V-41.31Q385.56000000000006 -29.070000000000004 392.19000000000005 -22.695Q398.82000000000005 -16.32 408.68000000000006 -16.32ZM469.54 0.0V-84.32000000000001H490.96000000000004V0.0ZM480.25000000000006 -94.18Q474.4700000000001 -94.18 470.4750000000001 -97.92000000000002Q466.4800000000001 -101.66000000000001 466.4800000000001 -107.78Q466.4800000000001 -113.9 470.4750000000001 -117.64000000000001Q474.4700000000001 -121.38000000000001 480.25000000000006 -121.38000000000001Q486.20000000000005 -121.38000000000001 490.11000000000007 -117.64000000000001Q494.0200000000001 -113.9 494.0200000000001 -107.78Q494.0200000000001 -101.66000000000001 490.11000000000007 -97.92000000000002Q486.20000000000005 -94.18 480.25000000000006 -94.18ZM543.6600000000001 0.0Q535.33 0.0 530.145 -5.1850000000000005Q524.96 -10.370000000000001 524.96 -19.040000000000003V-66.64H503.88000000000005V-84.32000000000001H524.96V-110.50000000000001H546.38V-84.32000000000001H569.5V-66.64H546.38V-22.78Q546.38 -17.68 551.1400000000001 -17.68H567.46V0.0Z" fill="#F4F5F7" transform="translate(310 221.2) translate(0 0)"/></svg></a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="#apps">Apps</a></li>
+        <li><a href="#principles">Principles</a></li>
+        <li><a href="https://github.com/fusabit">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <p class="eyebrow">Open source · macOS · Windows · Linux</p>
+    <h1>Open-source tools for your disks and data.</h1>
+    <p class="lead">Native, transparent and free. Every line of code is public, and nothing touches your data until you say so.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#apps">See Fusabit Disks</a>
+      <a class="btn btn-ghost" href="https://github.com/fusabit">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        Follow on GitHub
+      </a>
+    </div>
+  </div>
+
+  <section id="apps" aria-labelledby="apps-title">
+    <div class="wrap">
+      <h2 id="apps-title">Apps</h2>
+      <article class="app">
+        <div>
+          <span class="badge">In development</span>
+          <h3>Fusabit Disks</h3>
+          <p>A visual partition editor. See the layout of every disk at a glance, then create, delete, format and resize partitions — with every change previewed before it is applied.</p>
+          <ul class="chips" aria-label="Platforms">
+            <li>macOS</li>
+            <li>Windows</li>
+            <li>Linux</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://github.com/fusabit/disks">View on GitHub</a>
+        </div>
+        <ul class="features">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Clear visual map of disks and partitions</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>APFS, exFAT, FAT32, ext4 and NTFS</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Operation queue: review everything, then apply</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Startup and system disks are protected</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="principles" aria-labelledby="principles-title">
+    <div class="wrap">
+      <h2 id="principles-title">Principles</h2>
+      <div class="grid3">
+        <div class="card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <h3>Safety first</h3>
+          <p>Nothing is written to a disk until you review the plan and press Apply.</p>
+        </div>
+        <div class="card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>
+          <h3>Open source</h3>
+          <p>Free software under the GPL. Anyone can read, audit and improve the code.</p>
+        </div>
+        <div class="card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 22h8"/><path d="M12 18v4"/></svg>
+          <h3>Native everywhere</h3>
+          <p>Built to feel at home on macOS, Windows and Linux. No telemetry.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p>© 2026 FUSA Management. Fusabit is a project of FUSA Management.</p>
+    <p>Fusabit Disks is not affiliated with GParted or the GNOME Project.</p>
+  </div>
+</footer>
+</body>
+</html>
